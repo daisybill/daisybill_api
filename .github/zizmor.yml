@@ -1,0 +1,3 @@
+# zizmor configuration. The zizmor job in workflows/ruby.yml reads this file.
+# Add rule configuration here. See https://docs.zizmor.sh/configuration/
+rules: {}
