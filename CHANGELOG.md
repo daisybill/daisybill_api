@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.1] - December 8th, 2026
+
+- Fix command injection risk in attachment strings: open only http(s) URLs and existing local files, and raise `ArgumentError` for other strings
+
 ## [0.2.0] - March 24th, 2026
 
 - Update Ruby and dependencies
