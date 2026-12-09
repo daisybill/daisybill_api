@@ -70,8 +70,17 @@ module DaisybillApi
           end
 
           def to_attachment(value)
-            return URI.open(value) if value.is_a? String
+            return open_attachment_string(value) if value.is_a? String
             value if value.is_a?(StringIO) || value.kind_of?(IO)
+          end
+
+          # Opens a String attachment without Kernel#open, which runs a shell
+          # command for a string that starts with "|".
+          def open_attachment_string(value)
+            uri = URI.parse(value) rescue nil
+            return uri.open if uri.is_a?(URI::HTTP)
+            return File.open(value, "rb") if File.file?(value)
+            raise ArgumentError, "Attachment must be an http(s) URL, a path to an existing file, or an IO"
           end
 
           def to_hash(value)

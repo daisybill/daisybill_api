@@ -19,6 +19,15 @@ For usage examples, checkout the [DaisyBill API documentation site](https://dev.
 
 You can also view the [API reference](https://www.rubydoc.info/github/daisybill/daisybill_api/master)
 
+### Attachments
+An attachment attribute accepts one of these values:
+
+- An `IO` or `StringIO` object.
+- A `String` that is an `http` or `https` URL. The gem downloads the file.
+- A `String` that is the path to an existing local file. The gem opens the file.
+
+Any other `String` raises an `ArgumentError`. The gem does not give a string to `Kernel#open`, so a string that starts with `|` does not run a shell command.
+
 ## Compatibility
 This gem is tested against the following versions of Ruby:
 

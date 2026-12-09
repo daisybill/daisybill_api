@@ -1,4 +1,5 @@
 require "spec_helper"
+require "tmpdir"
 
 describe DaisybillApi::Ext::Attributes::TypeCastings do
   let(:converter) { described_class }
@@ -33,6 +34,17 @@ describe DaisybillApi::Ext::Attributes::TypeCastings do
     it { expect(converter.convert_to(nil, :attachment)).to be_nil }
     it { expect(converter.convert_to("http://path.to/attachment", :attachment)).to be_a StringIO }
     it { expect(converter.convert_to(File.open(__FILE__), :attachment)).to be_a File }
+    it { expect(converter.convert_to(__FILE__, :attachment)).to be_a File }
+
+    it "does not run a shell command for a string that starts with a pipe" do
+      marker = File.join(Dir.tmpdir, "daisybill_api_pipe_#{Process.pid}")
+      expect(Kernel).not_to receive(:open)
+      expect { converter.convert_to("|touch #{marker}", :attachment) }.to raise_error ArgumentError
+      expect(File).not_to exist(marker)
+    end
+
+    it { expect { converter.convert_to("ftp://path.to/attachment", :attachment) }.to raise_error ArgumentError }
+    it { expect { converter.convert_to("/no/such/file", :attachment) }.to raise_error ArgumentError }
   end
 
   context "convert collection of hashes to collection of models" do
